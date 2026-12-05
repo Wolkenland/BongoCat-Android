@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BongoCat 手机版</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body class="home">
+<div id="ovbar" style="display:none">
+  <span class="ovdot"></span><span class="ovtitle">BongoCat · 设置</span><span class="ovhint">拖动这里移动</span>
+  <button id="ovclose" class="ovx">×</button>
+</div>
+<div class="ovgrip tl" data-edge="tl" style="display:none"></div>
+<div class="ovgrip tr" data-edge="tr" style="display:none"></div>
+<div class="ovgrip bl" data-edge="bl" style="display:none"></div>
+<div class="ovgrip br" data-edge="br" style="display:none"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="tb-title">桌宠<em>BongoCat</em></div>
+    <div class="pill" id="statusPill">未启动</div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-icon" id="heroIcon" alt="" onerror="this.style.display='none'">
+    <div class="hero-txt">
+      <h1>手机版<em id="ver"></em></h1>
+      <p>Live2D 桌宠 · 桌面端原生移植</p>
+    </div>
+  </section>
+
+  <div class="banner" id="permBanner" style="display:none">
+    <span>还没授予「显示在其他应用上层」，桌宠没法浮在桌面上。</span>
+    <button id="btnPerm">去授权</button>
+  </div>
+
+  <section class="sec">
+    <div class="sec-title">我的桌宠 <span class="hint">点一下切换</span></div>
+    <div class="models" id="models"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">显示</div>
+    <div class="card">
+      <div class="row">
+        <div class="row-l"><b>桌宠大小</b><small>拖一下马上变</small></div>
+        <div class="row-r">
+          <input type="range" id="scale" min="30" max="220" step="1" value="100">
+          <span class="val" id="scaleVal">100%</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-l"><b>不透明度</b><small>摸鱼时调低一点</small></div>
+        <div class="row-r">
+          <input type="range" id="alpha" min="15" max="100" step="1" value="100">
+          <span class="val" id="alphaVal">100%</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-l"><b>镜像翻转</b><small>左右反过来站</small></div>
+        <input type="checkbox" class="sw" id="mirror">
+      </div>
+      <div class="row">
+        <div class="row-l"><b>锁定位置</b><small>打游戏时不误拖，长按仍可开面板</small></div>
+        <input type="checkbox" class="sw" id="lock">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">交互 <span class="hint">对应原版鼠标 / 快捷键</span></div>
+    <div class="card">
+      <div class="row">
+        <div class="row-l"><b>视线跟随手指</b><small>手指在桌宠上时，眼睛和头跟着动</small></div>
+        <input type="checkbox" class="sw" id="follow">
+      </div>
+      <div class="row">
+        <div class="row-l"><b>全局视线跟随</b><small id="a11yHint">聊天 / 刷视频 / 浏览器里点哪里看哪里</small></div>
+        <div class="row-r">
+          <button class="miniBtn" id="btnA11y">去开启</button>
+          <input type="checkbox" class="sw" id="globalFollow">
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-l"><b>面捕（前置摄像头）</b><small>用前置摄像头追踪你的脸，会占用摄像头</small></div>
+        <input type="checkbox" class="sw" id="faceTrack">
+      </div>
+      <div class="row">
+        <div class="row-l"><b>精确触摸跟随</b><small id="shizukuHint">游戏 / 自绘界面里也能跟着手指，需要 Shizuku 授权</small></div>
+        <input type="checkbox" class="sw" id="rawTouch">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">行为</div>
+    <div class="card">
+      <div class="row">
+        <div class="row-l"><b>单击桌宠卖萌</b><small>关掉后点它不会自己换动作</small></div>
+        <input type="checkbox" class="sw" id="tapReact">
+      </div>
+      <div class="row">
+        <div class="row-l"><b>自动换表情 / 动作</b><small>关掉后保持你选的表情不动</small></div>
+        <input type="checkbox" class="sw" id="autoIdle">
+      </div>
+      <div class="row">
+        <div class="row-l"><b>性能模式</b><small>降分辨率并关闭物理演算，换更流畅；切换后会重载桌宠</small></div>
+        <input type="checkbox" class="sw" id="perfMode">
+      </div>
+      <div class="row">
+        <div class="row-l"><b>点击穿透</b><small>桌宠只当装饰，不挡操作</small></div>
+        <input type="checkbox" class="sw" id="passthrough">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">其他</div>
+    <div class="actions">
+      <button class="btn ghost" id="btnOverlay">悬浮窗权限</button>
+      <button class="btn ghost" id="btnDiag">导出诊断日志</button>
+      <button class="btn ghost" id="btnReset">恢复默认</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    <b>操作提示</b><br>
+    拖动桌宠 = 换位置 · 单击 = 随机卖萌 · 长按 = 打开面板（表情 / 动作 / 设置）<br>
+    通知栏也能唤出面板、隐藏或关闭桌宠。<br><br>
+    <b>移植说明</b><br>
+    本作是 <a href="https://github.com/vladelaina/BongoCat">BongoCat</a> 的安卓移植：透明置顶窗 + Live2D 渲染 + 模型库 + 行为目录（原版用键盘钩子绑定动作，手机端改为面板按钮 + 触摸手势）。
+  </div>
+</div>
+
+<div class="dock">
+  <button class="dock-btn" id="btnPanel"><span>☰</span>面板</button>
+  <div class="dock-main"><button class="btn primary" id="btnStart">启动桌宠</button></div>
+  <button class="dock-btn" id="btnImport"><span>＋</span>导入</button>
+</div>
+
+<script src="home.js"></script>
+</body>
+</html>

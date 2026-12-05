@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_desc">把「你点在哪里」告诉 BongoCat 桌宠，让它的眼睛和头跟着你的手指走。只读取被点击控件的屏幕位置，不读取界面内容，不拦截任何操作。</string>
+    <string name="a11y_summary">让桌宠的眼睛跟着你点的地方走</string>
+</resources>

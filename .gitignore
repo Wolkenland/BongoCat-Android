@@ -1,0 +1,27 @@
+# 构建产物
+/build/
+/out/
+*.apk
+*.apks
+*.idsig
+*.dex
+
+# 编译工具链（体积大，自备）
+/tools/android.jar
+/tools/android29.jar
+/tools/r8.jar
+/tools/aapt2
+/tools/shizuku/*.jar
+
+# 签名文件：绝对不要提交
+*.jks
+*.keystore
+*.p12
+
+# 第三方前端渲染库（自备，见 README）
+/app/assets/lib/
+
+# 导入的模型 & 本地缓存
+/app/assets/models/*/
+!*/_icon.png
+.DS_Store

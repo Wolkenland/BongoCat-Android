@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" class="panel-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BongoCat 偏好设置</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body class="panel">
+<div class="win" id="win">
+  <div class="ovgrip tl" data-edge="tl"></div>
+  <div class="ovgrip tr" data-edge="tr"></div>
+  <div class="ovgrip bl" data-edge="bl"></div>
+  <div class="ovgrip br" data-edge="br"></div>
+  <header class="winbar">
+    <div class="win-title">偏好设置</div>
+    <button class="winbtn" id="close" title="关闭">✕</button>
+  </header>
+  <nav class="tabs">
+    <button class="nav-item active" data-tab="expr">表情</button>
+    <button class="nav-item" data-tab="motion">动作</button>
+    <button class="nav-item" data-tab="display">显示</button>
+    <button class="nav-item" data-tab="model">模型</button>
+  </nav>
+  <main class="content" id="body"></main>
+  <footer class="winfoot">
+    <span class="foot-note" id="footNote"></span>
+    <button class="chipbtn" id="btnLock">位置未锁</button>
+    <button class="chipbtn" id="btnReset">复位表情</button>
+    <button class="chipbtn" id="btnResetAll">重置动作</button>
+    <button class="chipbtn" id="btnSettings">设置</button>
+    <button class="chipbtn" id="btnHide">隐藏</button>
+    <button class="chipbtn danger" id="btnExit">退出</button>
+  </footer>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>
